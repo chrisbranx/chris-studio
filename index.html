@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chris Studio: academic and technical assistance</title>
+<meta name="description" content="Guidance on internship reports, software projects, finance problems and academic research for students.">
+<meta name="claude:search" content="A dark, animated 3D website for Chris Studio, a student academic and technical assistance service. Visitors explore services by discipline, see the working process and send an enquiry through WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071426;--blue:#087dff;--orange:#ff7a1a;--ice:#eef6ff;--glass:rgba(20,45,80,.55);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--navy);color:var(--ice);font:300 1rem/1.65 Poppins,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:rgba(7,20,38,.8);backdrop-filter:blur(10px);z-index:5}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+h1,h2,h3,.logo{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:1}
+.logo{font-size:1.6rem;letter-spacing:.04em}
+nav{display:flex;gap:16px;align-items:center}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:var(--ice)}
+.sound{background:none;border:1px solid #5b7aa3;border-radius:20px;padding:2px 12px;cursor:pointer}
+section{padding:14vh 6vw;max-width:1100px;margin:auto}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:flex-end}
+h1{font-size:clamp(4rem,17vw,10rem)}
+h1 span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span+span{animation-delay:.15s}h1 span+span+span{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(.5em)}}
+h2{font-size:clamp(2.6rem,9vw,5rem);margin-bottom:.4em}
+h3{font-size:2rem;margin-bottom:.2em}
+p{max-width:58ch}
+.btn{display:inline-block;background:var(--orange);color:#071426;font-weight:600;border:0;border-radius:4px;padding:12px 22px;margin-top:22px;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.service{min-height:60vh;display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--c);padding:30px 0 30px 6vw;margin-bottom:10vh;background:linear-gradient(90deg,rgba(7,20,38,.85),transparent)}
+.service h3{font-size:clamp(2.4rem,8vw,4rem);color:var(--c)}
+.glass{background:var(--glass);backdrop-filter:blur(14px);border:1px solid rgba(160,200,255,.22);border-radius:18px;padding:clamp(18px,4vw,36px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{background:none;border:1px solid #5b7aa3;border-radius:30px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #2b466b;padding:18px 0}
+.row b{font-weight:600}.row i{color:#9db6d6;font-style:normal;text-align:right}
+ol{list-style:none;padding:0;counter-reset:s}
+li{counter-increment:s;padding:0 0 36px 64px;position:relative}
+li:before{content:counter(s);position:absolute;left:0;font:2.8rem/1 'Bebas Neue',sans-serif;color:var(--orange)}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px}
+input,select,textarea{width:100%;background:#0b1f3a;border:1px solid #45648f;border-radius:6px;padding:11px}
+footer{padding:30px 6vw;background:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px;animation:rise .4s both;box-shadow:0 0 18px rgba(8,125,255,.12)}
+.card h3{font-size:1.7rem;margin:0}.card small{color:#ffb27a}.card .btn,.cta .btn{margin-top:auto;padding:8px 14px}
+.mock{height:110px;border-radius:10px;border:1px solid #2b466b;background:#0b1f3a;display:grid;grid-template-columns:1fr 2fr 2fr;gap:6px;padding:8px;font-size:.6rem;line-height:1.3;overflow:hidden}
+.mock span{background:#153661;border-radius:4px;padding:4px}.mock span:first-child{grid-row:span 2;background:#087dff55}
+dialog{margin:auto;width:min(680px,94vw);max-height:86vh;background:#0b1f3a;color:var(--ice);border:1px solid #45648f;border-radius:14px;padding:22px}
+dialog::backdrop{background:#020813cc}dialog h4{margin:16px 0 4px;color:#4aa3ff}
+.cover{background:#eef6ff;color:#071426;text-align:center;padding:22px 14px;border-top:8px solid var(--orange);font-size:.85rem}.cover h3{font-size:1.8rem;margin:12px 0}
+.bar{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;font-size:.8rem;margin:6px 0}.bar i{display:block;background:var(--c,#087dff);border-radius:3px;padding:0 6px;font-style:normal;white-space:nowrap;min-width:max-content}
+table{width:100%;border-collapse:collapse;margin:12px 0}td{border-bottom:1px solid #2b466b;padding:6px 0}td+td{text-align:right}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}.cta h3,.cta p{width:100%}
+.wa{position:fixed;right:0;bottom:0;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px)) 0;z-index:6}.wa a{display:block;background:var(--orange);color:#071426;font-weight:600;border-radius:30px;padding:10px 18px;box-shadow:0 4px 18px #0008}
+footer{padding-bottom:90px}
+#mb{display:none}
+@media(max-width:760px){header{flex-wrap:wrap}#mb{display:block;min-height:44px;padding:6px 18px}nav{display:none;width:100%;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px;max-height:75vh;overflow:auto}header.open nav{display:grid}nav a,nav .sound{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #5b7aa3;border-radius:10px;padding:6px;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1 span{animation:none}}
+.links{display:flex;flex-wrap:wrap;gap:12px}.lk{display:flex;align-items:center;gap:10px;padding:12px 18px;min-width:220px}.lk svg{width:28px;height:28px;fill:none;stroke:#4aa3ff;stroke-width:2}.lk:active,.lk:hover{border-color:#087dff}
+#totop{display:inline-flex;align-items:center;gap:10px;margin-top:18px;border:1px solid #087dff;border-radius:30px;padding:6px 20px 6px 6px}#totop b{width:36px;height:36px;border-radius:50%;background:#087dff;display:grid;place-items:center}
+#body ul{padding-left:20px;list-style:disc}#body ul li:before{content:none}
+#ppt{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:env(safe-area-inset-top,0px) 8px env(safe-area-inset-bottom,0px);background:#020813}#ppt[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}
+#stage{position:relative;overflow:hidden;width:min(100%,145vh);aspect-ratio:16/9;container-type:inline-size;background:#071426}#stage>*{position:absolute;transition:all .9s cubic-bezier(.7,0,.2,1)}
+#o1{border-radius:50%;background:#087dff;aspect-ratio:1;opacity:.55}#o2{background:#ff7a1a;border-radius:1cqw}#st{line-height:1;margin:0}#sb{font-size:3cqw;line-height:1.5}#sb div{animation:rise .7s .4s both}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:12px}.ctl button{min-height:44px;min-width:44px}
+#slides{max-width:none;background:radial-gradient(circle at 15% 10%,#ff6fae33,transparent 55%),radial-gradient(circle at 90% 80%,#087dff44,transparent 55%),#071426ee}
+#decks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}#decks .card{flex:0 0 min(78%,320px);scroll-snap-align:center}
+.thumb{aspect-ratio:16/9;border-radius:10px;display:flex;align-items:flex-end;padding:12px;font:1.6rem/1 'Bebas Neue',sans-serif}
+.th0{background:#071426;color:#eef6ff}.th1{background:#f7f4ee;color:#14213d}.th2{background:#ff7a1a;color:#111b2e}.th3{background:#0a3d91 linear-gradient(#ffffff18 1px,transparent 1px) 0 0/20px 20px;color:#fff}.th4{background:linear-gradient(135deg,#2a0f55,#a0306e);color:#fff}.th5{background:#e8f8f1;color:#073b2e}
+#stage.th1 #o1{border-radius:0;background:#14213d}#stage.th1 #st{font-family:Georgia,serif}
+#stage.th2 #o1{background:#111b2e;opacity:.2}#stage.th2 #o2{background:#fff}
+#stage.th3 #o1{background:none;border:.5cqw dashed #fff}#stage.th3 #st{font-family:monospace}
+#stage.th4 #o1{background:#ffb35c;filter:blur(3cqw)}#stage.th5 #o1{border-radius:30%;background:#19b88a;opacity:.35}#stage.th5 #o2{background:#073b2e}
+#sb span{display:block}.th1 #sb div,.th4 #sb div{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.th1 #sb span,.th4 #sb span{border:.3cqw solid currentColor;border-radius:1.5cqw;padding:1.5cqw}
+.th2 #sb span{font-size:4cqw;font-weight:600}.th3 #sb span{border-left:.6cqw solid #ffb35c;padding-left:2cqw;margin-bottom:1cqw}.th5 #sb span{display:inline-block;background:#073b2e;color:#fff;border-radius:9cqw;padding:.8cqw 2.5cqw;margin:0 1cqw 1cqw 0}
+#sb div>br~*{display:inline}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+<a class="logo" href="#top">Chris Studio</a>
+<button class="sound" id="mb" type="button" aria-expanded="false">Menu</button>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#explore">Disciplines</a><a href="#work">Portfolio</a><a href="#toolkit">Tools</a><button class="sound" id="lang" type="button">FR</button><a class="keep" href="#contact">Contact</a><button class="sound" id="snd" aria-pressed="false">Sound off</button></nav>
+</header>
+<main id="top">
+<section class="hero">
+<h1><span>Your project.</span><span>Your report.</span><span>Your success.</span></h1>
+<p>Guidance on internship reports, software projects, finance problems and academic research. We work with you on your own work.</p>
+<div><a class="btn" href="#services">Scroll to explore</a></div>
+</section>
+<section id="services">
+<h2>What we help with</h2>
+<div class="service" style="--c:#4aa3ff"><h3>Internship reports</h3><p>Planning the structure, documenting your placement, formatting to your school’s guidelines and preparing your defence.</p></div>
+<div class="service" style="--c:#ff8a2a"><h3>Software engineering</h3><p>Web and mobile applications, database design, debugging and technical documentation you can explain line by line.</p></div>
+<div class="service" style="--c:#35d6b0"><h3>Banking and finance</h3><p>Working through financial case studies, accounting exercises, ratio analysis and analytical problems.</p></div>
+<div class="service" style="--c:#b394ff"><h3>Academic projects</h3><p>Research method, practical projects and technical assistance in other disciplines.</p></div>
+<div class="service" style="--c:#ff6fae"><h3>PowerPoint presentations</h3><p>Defence slides and speaking practice.</p><div><a class="btn seeppt" href="#slides">See sample decks</a></div></div>
+</section>
+<section id="explore">
+<h2>Explore your discipline</h2>
+<div class="glass"><div class="tabs" id="tabs"></div><div aria-live="polite"><h3 id="dt"></h3><p id="dd"></p><a class="btn" href="#contact" id="ask">Learn more about this</a></div></div>
+</section>
+<section id="work">
+<h2>Portfolio</h2>
+<div class="links"><a class="lk glass" href="https://github.com/chrisbranx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><span class="tx">GitHub profile</span></a><a class="lk glass" href="https://chris-brandon-funi-portfolio-gdhfu9.v2.appdeploy.ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg><span class="tx">Previous portfolio</span></a></div>
+<div class="tabs" id="cats" style="margin-top:20px"></div>
+<div id="tools"><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></div>
+<div class="grid" id="cards" aria-live="polite"></div>
+<div id="fin" class="glass" hidden></div>
+<div class="cta glass"><h3>Have an academic project, internship report or software idea?</h3><p>Chris Studio helps students and businesses transform ideas into professional digital solutions, from software development and documentation to internship reports and defence preparation.</p>
+<a class="btn" href="#contact" data-s="3">Request a project</a><a class="btn" href="#contact" data-s="0">Request an internship report</a><a class="btn" href="#contact" data-s="1">Discuss a custom solution</a></div>
+<dialog id="dlg"><form method="dialog"><button class="sound">Close</button></form><div id="body"></div></dialog>
+</section>
+<section>
+<h2>How it works</h2>
+<ol>
+<li><h3>Submit requirements</h3><p>Tell us the topic, level and deadline.</p></li>
+<li><h3>Review instructions</h3><p>We read your school’s guidelines and agree on the scope.</p></li>
+<li><h3>Develop and review</h3><p>We build and check the solution with you.</p></li>
+<li><h3>Deliver and prepare</h3><p>You receive the material and guidance for presenting it.</p></li>
+</ol>
+</section>
+<section id="slides">
+<h2 id="sh"></h2><p id="sp"></p>
+<div class="grid" id="decks"></div>
+<a class="btn" href="#contact" data-s="p" id="sr"></a>
+<dialog id="ppt"><div id="stage"><i id="o1"></i><i id="o2"></i><h3 id="st"></h3><div id="sb"></div></div><div class="ctl"><button class="sound" id="pp" aria-label="Previous slide">‹</button><span id="pn"></span><button class="sound" id="pf" aria-label="Next slide">›</button><button class="sound" id="fs">Full screen</button><button class="sound" id="px">Close</button></div></dialog>
+</section>
+<section id="toolkit">
+<h2>Free student tools</h2>
+<div class="tabs" id="tt"></div>
+<div class="glass" id="tk"></div>
+</section>
+<section id="contact">
+<h2>Start your enquiry</h2>
+<form class="glass" id="f">
+<label>Your name<input id="n" required autocomplete="name"></label>
+<label>Service<select id="s"><option>Internship report</option><option>Software engineering</option><option>Banking and finance</option><option>Academic project or other</option></select></label>
+<label>School or organisation (optional)<input id="sc"></label>
+<label>Level or department (optional)<input id="lv"></label>
+<label>Deadline (optional)<input id="dl" type="date"></label>
+<label>What do you need?<textarea id="m" rows="4" required></textarea></label>
+<button class="btn">Continue on WhatsApp</button>
+<a id="direct" target="_blank" rel="noopener" href="https://wa.me/237688104091">Or message +237 688 104 091 directly</a>
+</form>
+</section>
+</main>
+<footer>Chris Studio. Academic and technical assistance for students.<br><a id="totop" href="#top"><b aria-hidden="true">↑</b><span>Back to top</span></a></footer>
+<div class="wa"><a href="https://wa.me/237688104091" target="_blank" rel="noopener">WhatsApp us</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const D=[["Software engineering","Application design, coding support, databases, UML diagrams and documentation.",1],["Computer science","Algorithms, programming exercises, networks and practical projects.",1],["Banking and finance","Case studies, accounting exercises and financial statement analysis.",2],["Business and management","Market studies, management reports and research structure.",3],["Other disciplines","Send your brief and we’ll tell you honestly whether we can help.",3]];
+function pick(k){[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k));$('dt').textContent=D[k][0];$('dd').textContent=D[k][1];$('ask').onclick=()=>$('s').selectedIndex=D[k][2]}
+D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d[0];b.onclick=()=>pick(i);$('tabs').append(b)});pick(0);
+$('f').onsubmit=e=>{e.preventDefault();const u='https://wa.me/237688104091?text='+encodeURIComponent(['*NEW ENQUIRY | CHRIS STUDIO*','','*Client*','Name: '+$('n').value.trim(),'School: '+($('sc').value.trim()||'Not specified'),'Level / department: '+($('lv').value.trim()||'Not specified'),'','*Request*','Service: '+$('s').value,'Deadline: '+($('dl').value.split('-').reverse().join('/')||'Not specified'),'','*Details*',$('m').value.trim(),'','_Sent from the Chris Studio website_'].join('\n'));$('direct').href=u;$('direct').textContent='Open your prepared WhatsApp message';window.open(u,'_blank','noopener')};
+let ac,g;$('snd').onclick=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();g=ac.createGain();g.gain.value=0;g.connect(ac.destination);[110,164.8,220.4].forEach(f=>{const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start()})}ac.resume();const on=$('snd').getAttribute('aria-pressed')!='true';g.gain.setTargetAtTime(on?.025:0,ac.currentTime,.4);$('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'Sound on':'Sound off'};
+try{
+const R=new THREE.WebGLRenderer({canvas:$('bg'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,60);
+S.add(new THREE.AmbientLight(0x8899bb,.7));const L=new THREE.PointLight(0x087dff,1.6);L.position.set(-4,3,4);const O=new THREE.PointLight(0xff7a1a,1.4);O.position.set(4,-2,3);S.add(L,O);
+const stack=new THREE.Group(),pages=[];S.add(stack);
+const geo=new THREE.BoxGeometry(2,2.8,.03),mat=new THREE.MeshStandardMaterial({color:0xeef6ff,roughness:.5,transparent:true,opacity:.85}),eg=new THREE.EdgesGeometry(geo),em=new THREE.LineBasicMaterial({color:0x087dff});
+for(let i=0;i<14;i++){const p=new THREE.Mesh(geo,mat);p.add(new THREE.LineSegments(eg,em));p.u={a:new THREE.Vector3(Math.sin(i*2.4)*4,Math.cos(i*1.7)*3,Math.sin(i)*3-1),b:new THREE.Vector3(0,0,(i-7)*.09),i};stack.add(p);pages.push(p)}
+const n=innerWidth<700?350:800,P=new Float32Array(n*3).map(()=>(Math.random()-.5)*18),pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(P,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0x6fb6ff,size:.03}));S.add(dust);
+const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};addEventListener('resize',size);size();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let s=0;
+function draw(t){const max=document.documentElement.scrollHeight-innerHeight;s+=((max>0?scrollY/max:0)-s)*.07;
+const k=still?.35:Math.min(1,.15+s*1.2);
+pages.forEach(p=>{const u=p.u,w=still?0:Math.sin(t/1400+u.i)*(1-k);p.position.lerpVectors(u.a,u.b,k);p.position.y+=w*.25;p.rotation.set((1-k)*u.i*.5+w*.2,(1-k)*u.i*.8,(1-k)*u.i*.3)});
+const wide=innerWidth>800;stack.position.set(wide?2.6:.6,wide?0:1.2,0);stack.rotation.y=-.5+(still?0:s*5);
+C.position.set(still?0:Math.sin(s*6)*1.2,0,wide?8:10);C.lookAt(0,0,0);
+if(!still)dust.rotation.y=t/40000;
+$('bg').style.opacity=scrollY>innerHeight*.6?.35:1;
+R.render(S,C);if(!still)requestAnimationFrame(draw)}
+if(still){const r=()=>draw(0);addEventListener('scroll',r);addEventListener('resize',r);r()}else requestAnimationFrame(draw);
+}catch(e){$('bg').style.background='radial-gradient(circle at 70% 30%,#0b3a75,#071426 60%)'}
+</script>
+<script>
+// title | status | description | problem | features/modules | technology
+const A=`KoraOS|Concept|Business operating system, a management SaaS concept.|Business records and tasks scattered across tools.|Business management, Supabase data|Supabase
+QrGuardian|Previous project|QR-based ticket verification.|Checking tickets by hand is slow and easy to cheat.|Phone camera scanning, Ticket verification|Supabase
+Kminpostel|Previous project|Administrative management system.|Staff records need one organised place.|Admin and staff management, CRUD, Image management, Search, Dashboard, Dark mode|PHP, MySQL, XAMPP
+MINPOSTEL Intranet|Previous project|Internal collaboration without depending on public internet.|Teams need to communicate when public internet is unavailable.|Real-time messaging, Video conferencing, Document sharing, Collaborative editing|WebRTC, backend services
+MINCOLLAB|Previous project|Collaboration and document management.|Sharing documents while controlling access and integrity.|Messaging, WebRTC video, SHA-256 integrity, Role-based access, Row-level security, Database architecture|WebRTC, SHA-256, database
+MINDRA|Current project|Details coming soon.|To be added.|To be added|To be added`;
+// title | problem | general objective | specific objectives | modules | technology | outcome
+const B=`Student Management System|Paper student records are slow to search and update.|manage student information centrally|Register students; Record results; Produce reports|Enrolment, Results, Reports|PHP, MySQL|Faster, consistent records
+Hospital Management System|Patient and appointment data are fragmented.|coordinate hospital administration|Register patients; Schedule visits; Manage billing|Patients, Appointments, Billing|React, Node.js, PostgreSQL|Organised patient flow
+Inventory and Stock Management|Manual counts cause shortages and losses.|track stock accurately|Record movements; Alert on low stock; Report sales|Products, Stock, Alerts|PHP, MySQL|Fewer stock errors
+Online Examination System|Marking exams by hand takes time.|run and mark tests online|Manage questions; Time exams; Score answers|Question bank, Exams, Results|React, Supabase|Quick, traceable results
+School E-Learning Platform|Learners lack one place for course material.|deliver courses online|Publish lessons; Collect work; Track progress|Courses, Assignments, Progress|React, Supabase|Easier access to learning
+Waste Management Monitoring|Bins overflow before collection is planned.|monitor waste levels in real time|Read bin levels; Alert collectors; Map bins|Sensors, Alerts, Map|IoT sensors, Node.js|Better collection planning
+Transport Fare Estimation|Passengers are unsure of fair prices.|estimate trip fares|Capture routes; Apply fare rules; Show estimates|Routes, Fares, History|Flutter, Maps API|Transparent estimates
+Echo City|City problems are hard to report and locate.|map citizen reports|Submit reports; Locate issues; Track status|Reporting, Map, Administration|React, Leaflet, Supabase|A shared view of urban issues
+Afterlife|Digital assets and wishes are left unmanaged.|organise a digital legacy|Store instructions; Name trustees; Control release|Vault, Trustees, Release rules|React, Supabase|A planned handover
+Silent Hand|People fear identification when reporting.|accept anonymous reports|Protect identity; Route cases; Allow follow-up|Reporting, Case codes, Review|React, Node.js|Safer reporting channel
+Time Capsule|Memories are scattered and easily lost.|preserve memories for a future date|Upload items; Set unlock date; Share access|Capsules, Media, Unlocking|React, Supabase|Organised digital memories
+Sonar|Changes are noticed too late.|monitor signals in real time|Collect readings; Set thresholds; Send alerts|Feeds, Dashboard, Alerts|Node.js, WebSockets|Earlier response
+Human Circuit|People struggle to find local connection.|connect community members|Create profiles; Form circles; Organise events|Profiles, Circles, Events|React, Supabase|Stronger participation`;
+// title | department | introduction | headings:text separated by ~
+const R=[['Design and Implementation of a Student Management System','Software Engineering','Information technology has become an essential component of modern organizational management. Educational institutions increasingly depend on digital systems to manage student information, academic records and administrative activities. During my internship, I had the opportunity to observe and participate in software development activities aimed at improving information management through digital solutions. This report presents the activities undertaken, the technical knowledge acquired and the experience gained during the internship period.','Dedication:To my family, for their support.~Acknowledgements:I thank my supervisors and the host team.~Abstract:This report describes a system that centralises student records and results.~Background:The host organization kept records in separate files.~General objective:Design and implement a student management system.~Specific objectives:Analyse needs, design the database, build and test the modules.~Methodology:Iterative development with user feedback.~Technologies:PHP, MySQL, HTML, CSS and JavaScript.~Conclusion:The internship linked database theory with practice.'],
+['Analysis of Banking Operations and Financial Management in a Commercial Bank','Banking and Finance','The banking sector plays a fundamental role in economic development by facilitating savings, investments, payments and credit distribution. The internship provided an opportunity to understand the practical operations of a financial institution and examine how banking services contribute to financial intermediation. This report presents the activities observed and performed, the skills acquired and the relationship between theoretical knowledge and professional banking practice.','Banking sector overview:Banks move funds from savers to borrowers.~Host institution:Example Commercial Bank, a fictional branch network.~Organizational structure:Branch manager, operations, credit and customer service.~Account management:Opening, verifying and updating accounts.~Deposits and withdrawals:Identity and balance checks, recording and reconciliation.~Loan management:Application, appraisal, approval and repayment follow-up.~Transaction processing:Authorisation, posting and end-of-day balancing.~Risk management:Credit, liquidity, operational and fraud risks.~Customer relations:Handling requests and complaints.~Challenges:Queues and manual verification.~Recommendations and conclusion:Improve queue management and staff training.'],
+['Financial Performance Analysis of a Small and Medium-Sized Enterprise','Accounting and Finance','Financial analysis turns accounting records into information for decisions. This illustrative report examines the profitability, liquidity and leverage of Chris Retail Enterprise, a fictional business.','Financial statement preparation:Records are summarised into three statements.~Income statement:Revenue 2,400,000 XAF; net profit 280,000 XAF.~Balance sheet (extract):Current assets 1,200,000; current liabilities 600,000; debt 500,000; equity 1,000,000 XAF.~Cash flow statement (illustrative):Opening cash 200,000; operating +330,000; investing -150,000; financing -80,000; closing 300,000 XAF.~Ratios:Gross margin 43.75%, net margin 11.67%, current ratio 2.0, debt to equity 0.5.~Interpretation:Profitable and able to cover short-term debts.~Recommendations:Control operating expenses and monitor stock.'],
+['Design and Implementation of a Local Area Network','Networking and System Administration','Reliable local networks let staff share files, printers and internet access. This illustrative report presents a small office network for a fictional organization.','Infrastructure:One router, one managed switch and one access point.~Topology:Star.~Requirements:20 workstations, Cat6 cabling, a server and its operating system.~IP addressing:192.168.10.0/24; gateway .1; servers .2 to .20; DHCP .100 to .200.~Configuration:DHCP, DNS, staff and guest VLANs on separate subnets.~Security:Strong passwords, WPA3, firewall rules and updates.~Testing:Ping, traceroute, cable tests and access checks.~Recommendations:Document changes and back up configurations.']];
+const h=(t,x)=>`<h4>${t}</h4><p>${x}</p>`,list=s=>s.split('\n').map(l=>l.split('|'));
+const P=[...list(A).map(([t,s,d,p,m,k])=>({c:0,t,s,d,m,k,full:h('Description',d)+h('Problem solved',p)+h('Main features',m)+h('Technology',k)+h('Status',s)+h('Demo','Private demo')})),
+...list(B).map(([t,p,g,o,m,k,e],i)=>({c:1,t,s:i<7?'Demonstration sample':'Proposed concept',d:p,m,k,full:h('Abstract',`A proposed system to ${g}, built around ${m.toLowerCase()}.`)+h('Problem statement',p)+h('General objective','To '+g+'.')+h('Specific objectives',o)+h('Proposed technologies',k)+h('Main modules',m)+h('Expected outcome',e)})),
+...R.map(([t,dep,intro,x])=>{const cover=`<div class="cover">[Institution name]<br>Department of ${dep}<h3>${t}</h3>Internship report by [Student name]<br>Matriculation no: [Number]<br>Host: [Organization]<br>Academic supervisor: [Name]<br>Industry supervisor: [Name]<br>Academic year 2026/2027</div>`,parts=x.split('~').map(v=>v.split(':'));return{c:2,t,s:'Illustrative sample',d:intro.slice(0,110)+'…',k:dep,cover,full:cover+'<p><b>Illustrative academic sample, not a real student report.</b></p>'+h('Table of contents',['Introduction',...parts.map(a=>a[0])].join(', '))+h('Introduction',intro)+parts.map(a=>h(a[0],a[1])).join('')}})];
+function art(p){const c=['#4aa3ff','#ff8a2a','#35d6b0','#b394ff'],i=P.indexOf(p),a=c[i%4],d=['M3 8h18v12H3zM9 8V5h6v3M3 13h18','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 19h2v2h-2z','M3 6h6l2 3h10v10H3z','M3 7h12v10H3zM15 11l6-4v10l-6-4','M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6','M12 3v3M12 18v3M3 12h3M18 12h3M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0','M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z','M4 13h7v8H4zM13 13h7v8h-7zM8 4h8v8H8z','M5 3h14v18H5zM8 9l2 2 4-4M8 16h8','M12 6C9 3 4 4 3 5v14c3-2 7-1 9 1 2-2 6-3 9-1V5c-1-1-6-2-9 1v14','M4 7h16M6 7l1 14h10l1-14M9 7V4h6v3','M4 5h16v12H4zM4 11h16M7 17v3M17 17v3','M3 21V9h6v12V3h7v18v-8h5v8M2 21h20','M4 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12h9v4M17 12v3','M7 12V6h3v6V4h3v8V5h3v9l4-3 1 2-5 8h-6l-3-5z','M6 3h12M6 21h12M7 3c0 6 10 12 10 18M17 3c0 6-10 12-10 18','M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 12l6-6','M12 6v4l-7 8M12 10l7 8M10 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3 19a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 19a2 2 0 1 0 4 0a2 2 0 1 0-4 0'][i];return `<svg viewBox="0 0 300 150" role="img" aria-label="Illustration for ${p.t}" style="width:100%;height:auto;flex:none;border-radius:10px;background:#0b1f3a"><circle cx="230" cy="75" r="95" fill="${a}" opacity=".12"/><circle cx="230" cy="75" r="58" fill="${a}" opacity=".18"/><rect x="18" y="24" width="140" height="102" rx="10" fill="#153661"/><path d="M30 40h40" stroke="#eef6ff" stroke-width="5"/>${[0,1,2,3,4].map(n=>`<rect x="${32+n*23}" y="${112-(20+(i*13+n*17)%45)}" width="14" height="${20+(i*13+n*17)%45}" rx="3" fill="${a}" opacity="${.45+n*.12}"/>`).join('')}<path d="${d}" transform="translate(194 39) scale(3)" fill="none" stroke="#eef6ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+let cat=0;const N=['Applications','Academic projects','Internship reports','Financial analysis'];
+function show(){[...$('cats').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==cat));$('fin').hidden=cat!=3;$('tools').hidden=cat==3;const q=$('q').value.toLowerCase(),g=$('cards');g.innerHTML='';const found=P.filter(p=>p.c==cat&&(p.t+p.s+p.d+p.k+p.m).toLowerCase().includes(q));found.forEach(p=>{const e=document.createElement('article');e.className='card glass';e.innerHTML=(p.cover||art(p)||`<div class="mock" role="img" aria-label="Interface mockup"><span>Menu</span>${p.m.split(', ').slice(0,4).map(v=>`<span>${v}</span>`).join('')}</span></div>`)+(p.cover?'':`<h3>${p.t}</h3>`)+`<small>${p.s}</small><p>${p.d}</p><small>${p.k}</small><button class="btn">${['View project','View project documentation','Read sample'][cat]}</button>`;e.querySelector('button').onclick=()=>{$('body').innerHTML=`<h3>${p.t}</h3>`+(p.cover?'':art(p))+p.full;$('dlg').showModal()};g.append(e)});if(cat<3&&!found.length)g.textContent='No match. Try a shorter word.'}
+N.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{cat=i;$('q').value='';show()};$('cats').append(b)});$('q').oninput=show;
+const bars=(a,max,u='')=>a.map(([n,v,c])=>`<div class="bar">${n}<i style="width:${v/max*100}%;--c:${c||'#087dff'}">${v.toLocaleString()}${u}</i></div>`).join('');
+$('fin').innerHTML='<h3>Chris Retail Enterprise</h3><p><b>Fictional demonstration data, annual, in XAF.</b></p><div class="grid">'+[['Gross margin','43.75%'],['Net margin','11.67%'],['Current ratio','2.0'],['Debt to equity','0.5']].map(a=>`<div class="card glass"><small>${a[0]}</small><h3>${a[1]}</h3></div>`).join('')+'</div><h3>Income statement</h3><table>'+[['Revenue','2,400,000'],['Cost of goods sold','(1,350,000)'],['Gross profit','1,050,000'],['Operating expenses','(650,000)'],['Operating profit','400,000'],['Interest','(50,000)'],['Tax','(70,000)'],['Net profit','280,000']].map(a=>`<tr><td>${a[0]}<td>${a[1]}`).join('')+'</table><h3>Revenue and expenses</h3>'+bars([['Revenue',2400000],['Cost of goods',1350000,'#ff7a1a'],['Operating',650000,'#ff7a1a'],['Interest and tax',120000,'#ff7a1a']],2400000)+'<h3>Profitability</h3>'+bars([['Gross',43.75],['Operating',16.67],['Net',11.67]],50,'%')+h('Ratio analysis','Current assets of 1,200,000 against current liabilities of 600,000 give 2.0. Total debt of 500,000 against equity of 1,000,000 gives 0.5.')+h('Interpretation','About 11.67 XAF of every 100 XAF in sales remains as profit. Short-term obligations are covered twice and debt is half of equity.')+h('Recommendations','Review supplier prices, set an operating expense budget and check how quickly stock turns into cash.');
+document.querySelectorAll('[data-s]').forEach(a=>a.onclick=()=>$('s').selectedIndex=a.dataset.s);show();
+</script>
+<script>
+let L=0,tool=0,field=0,qi=0;const T=(e,f)=>L?f:e;
+const F=()=>[T('Software engineering','Génie logiciel'),T('Banking and finance','Banque et finance'),T('Networking','Réseaux')];
+const Q=[[['Why did you choose this topic?','Explain your database design.','How did you test the system?','What are its limitations?','How did you secure user data?'],['Pourquoi avoir choisi ce thème ?','Expliquez la conception de votre base de données.','Comment avez-vous testé le système ?','Quelles sont ses limites ?','Comment protégez-vous les données ?']],[['What is financial intermediation?','How is a loan application assessed?','What does the current ratio show?','Which risks did you observe?','What do you recommend to the institution?'],['Qu’est-ce que l’intermédiation financière ?','Comment évalue-t-on une demande de crédit ?','Que montre le ratio de liquidité générale ?','Quels risques avez-vous observés ?','Que recommandez-vous à l’établissement ?']],[['Why this network topology?','Explain your IP addressing plan.','What is a VLAN for?','How did you secure the network?','How do you troubleshoot a lost connection?'],['Pourquoi cette topologie ?','Expliquez votre plan d’adressage IP.','À quoi sert un VLAN ?','Comment avez-vous sécurisé le réseau ?','Comment dépanner une perte de connexion ?']]];
+const I=[[['Attendance system with QR codes|Record presence and produce reports.','Clinic appointment platform|Book visits and reduce waiting.','Campus complaint tracker|Submit, assign and follow requests.'],['Gestion des présences par code QR|Enregistrer les présences et produire des rapports.','Plateforme de rendez-vous médicaux|Réserver et réduire l’attente.','Suivi des plaintes du campus|Soumettre, affecter et suivre les demandes.']],[['Mobile money and SME cash management|Measure effects on liquidity.','Loan repayment analysis|Identify causes of late payment.','Budgeting in a small business|Compare plans with actual spending.'],['Mobile money et trésorerie des PME|Mesurer l’effet sur la liquidité.','Analyse du remboursement des crédits|Identifier les causes de retard.','Budget d’une petite entreprise|Comparer prévisions et dépenses.']],[['Secure school Wi-Fi|Separate staff and student access.','Network monitoring dashboard|Detect outages early.','Small office LAN|Design, address and test a network.'],['Wi-Fi scolaire sécurisé|Séparer les accès du personnel et des élèves.','Tableau de supervision réseau|Détecter les pannes tôt.','Réseau d’un petit bureau|Concevoir, adresser et tester.']]];
+const K=[['Cover page','Dedication','Acknowledgements','Abstract','Table of contents','Objectives and methodology','Results and recommendations','Defence slides'],['Page de garde','Dédicace','Remerciements','Résumé','Table des matières','Objectifs et méthodologie','Résultats et recommandations','Diapositives de soutenance']];
+const sel=()=>`<label>${T('Field','Filière')}<select id="fl">${F().map((n,i)=>`<option value="${i}"${i==field?' selected':''}>${n}</option>`).join('')}</select></label>`;
+function tools(){const names=[T('Defence practice','Simulation de soutenance'),T('Report check','Vérifier mon rapport'),T('Deadline planner','Planificateur'),T('Project ideas','Idées de projets')];$('tt').innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',i==tool);b.onclick=()=>{tool=i;tools()};$('tt').append(b)});const k=$('tk');
+if(tool==0){k.innerHTML=sel()+`<h3 style="margin-top:18px">${Q[field][L][qi]}</h3><p>${T('Answer aloud in under a minute: your point, one example, then the result.','Répondez à voix haute en moins d’une minute : l’idée, un exemple, puis le résultat.')}</p><button class="btn" id="nx">${T('Next question','Question suivante')}</button>`;$('nx').onclick=()=>{qi=(qi+1)%5;tools()}}
+if(tool==1){k.innerHTML=K[L].map(n=>`<div><input type="checkbox" value="${n}" id="c${n}"> <label for="c${n}" style="display:inline">${n}</label></div>`).join('').replace(/type="checkbox"/g,'type="checkbox" style="width:auto"')+'<p id="score"></p><a class="btn" id="send" target="_blank" rel="noopener"></a>';const up=()=>{const all=[...k.querySelectorAll('input')],miss=all.filter(c=>!c.checked).map(c=>c.value);$('score').textContent=`${all.length-miss.length} / ${all.length} ${T('ready','prêts')}`;$('send').textContent=T('Send this list on WhatsApp','Envoyer la liste sur WhatsApp');$('send').href='https://wa.me/237688104091?text='+encodeURIComponent('*REPORT CHECK | CHRIS STUDIO*\n\n*Missing*\n'+(miss.map(m=>'• '+m).join('\n')||'Nothing, I need a review'))};k.onchange=up;up()}else k.onchange=null;
+if(tool==2){k.innerHTML=`<label>${T('Submission date','Date de dépôt')}<input type="date" id="sd"></label><div id="plan"></div>`;$('sd').onchange=()=>{const now=new Date().setHours(0,0,0,0),days=Math.round((new Date($('sd').value+'T00:00')-now)/864e5);if(!(days>0)){$('plan').textContent=T('Choose a date after today.','Choisissez une date après aujourd’hui.');return}$('plan').innerHTML=[[.15,T('Outline and instructions','Plan et consignes')],[.4,T('Research and collect data','Recherche et collecte')],[.75,T('Build and write','Réalisation et rédaction')],[.9,T('Review and format','Relecture et mise en forme')],[1,T('Practise your defence','Préparer la soutenance')]].map(([p,n])=>`<div class="row"><b>${n}</b><i>${new Date(now+Math.floor(days*p)*864e5+36e5*12).toLocaleDateString(L?'fr-FR':'en-GB',{day:'numeric',month:'short'})}</i></div>`).join('')}}
+if(tool==3){k.innerHTML=sel()+I[field][L].map(x=>{const[a,b]=x.split('|');return h(a,b)}).join('')}
+if($('fl'))$('fl').onchange=e=>{field=+e.target.value;qi=0;tools()}}
+const FR=[['nav a','Services|Filières|Réalisations|Outils|Contact'],['h1 span','Votre projet.|Votre rapport.|Votre réussite.'],['.hero p','Accompagnement pour les rapports de stage, projets logiciels, problèmes de finance et recherches. Nous travaillons avec vous sur votre propre travail.'],['.hero .btn','Découvrir'],['#services h2','Nos domaines d’aide'],['.service h3','Rapports de stage|Génie logiciel|Banque et finance|Projets académiques|Présentations PowerPoint'],['.service p','Plan du rapport, documentation du stage, mise en forme selon votre école et préparation de la soutenance.|Applications web et mobiles, bases de données, débogage et documentation technique.|Études de cas, exercices comptables, ratios et problèmes analytiques.|Méthode de recherche, projets pratiques et assistance technique.|Diapositives de soutenance et entraînement à l’oral.'],['.seeppt','Voir des exemples'],['#explore h2','Explorez votre filière'],['#ask','En savoir plus'],['#totop span','Haut de page'],['.lk .tx','Profil GitHub|Ancien portfolio'],['#work h2','Réalisations'],['#toolkit h2','Outils gratuits pour étudiants'],['ol h3','Envoyez votre besoin|Analyse des consignes|Réalisation et revue|Livraison et préparation'],['ol p','Indiquez le thème, le niveau et la date limite.|Nous lisons les consignes et fixons le périmètre.|Nous construisons et vérifions la solution avec vous.|Vous recevez le travail et des conseils de présentation.'],['#contact h2','Faites votre demande'],['#f label','Votre nom|Service|École ou organisation (facultatif)|Niveau ou filière (facultatif)|Date limite (facultatif)|De quoi avez-vous besoin ?'],['#s option','Rapport de stage|Génie logiciel|Banque et finance|Projet académique ou autre'],['#f button','Continuer sur WhatsApp']].map(([s,t])=>[[...document.querySelectorAll(s)],t.split('|')]);
+FR.push([[document.querySelector('ol').previousElementSibling],['Comment ça marche']]);
+const node=e=>e.tagName=='LABEL'?e.firstChild:e,EN=FR.map(([a])=>a.map(e=>node(e).textContent)),DE=D.map(d=>[d[0],d[1]]),DF=[['Génie logiciel','Conception d’applications, bases de données, diagrammes UML et documentation.'],['Informatique','Algorithmes, programmation, réseaux et projets pratiques.'],['Banque et finance','Études de cas, comptabilité et analyse des états financiers.'],['Gestion','Études de marché, rapports de gestion et structure de recherche.'],['Autres filières','Envoyez votre sujet et nous vous dirons honnêtement si nous pouvons aider.']];
+$('lang').onclick=()=>{L=1-L;document.documentElement.lang=T('en','fr');$('lang').textContent=T('FR','EN');FR.forEach(([a,t],i)=>a.forEach((e,j)=>node(e).textContent=(L?t:EN[i])[j]));D.forEach((d,i)=>{[d[0],d[1]]=(L?DF:DE)[i];$('tabs').children[i].textContent=d[0]});pick(0);tools()};
+tools();
+const hd=document.querySelector('header'),menu=o=>{hd.classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o)};
+$('mb').onclick=()=>menu(!hd.classList.contains('open'));
+hd.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+function ask(kind){
+const M={0:[T('Internship report','Rapport de stage'),T('Software engineering|Banking and finance|Accounting|Networking|Other','Génie logiciel|Banque et finance|Comptabilité|Réseaux|Autre'),T('Full report guidance|Structure and formatting|Review my draft|Defence preparation','Accompagnement complet|Plan et mise en forme|Relire mon brouillon|Préparer la soutenance')],
+1:[T('Custom solution','Solution sur mesure'),T('Website|Business system|Automation|Other','Site web|Système de gestion|Automatisation|Autre'),T('Just an idea|I have requirements|Improve something existing','Une idée|J’ai un cahier des charges|Améliorer l’existant')],
+3:[T('Project request','Demande de projet'),T('Web application|Mobile application|Database project|Research project|Other','Application web|Application mobile|Base de données|Projet de recherche|Autre'),T('Choosing a topic|Design and documentation|Help building it|Defence preparation','Choisir un thème|Conception et documentation|Aide à la réalisation|Préparer la soutenance')],
+p:[T('Defence presentation','Présentation de soutenance'),T('Internship defence|Project defence|Other','Soutenance de stage|Soutenance de projet|Autre'),T('Create my slides|Improve my slides|Rehearse with me','Créer mes diapositives|Améliorer mes diapositives|Répéter avec moi')],
+q:[T('Question about ','Question sur ')+$('dt').textContent,T('Topic advice|A school assignment|Internship report|Other','Conseil sur un thème|Un devoir|Rapport de stage|Autre'),T('Just asking|I need help soon','Simple question|Besoin d’aide bientôt')]}[kind];
+const opts=s=>s.split('|').map(o=>`<option>${o}</option>`).join('');
+$('body').innerHTML=`<h3>${M[0]}</h3><div style="display:grid;gap:12px;margin-top:12px"><label>${T('Type','Type')}<select id="r1">${opts(M[1])}</select></label><label>${T('What do you need?','De quoi avez-vous besoin ?')}<select id="r2">${opts(M[2])}</select></label><label>${T('Your name','Votre nom')}<input id="r3"></label><label>${T('Deadline (optional)','Date limite (facultatif)')}<input id="r4" type="date"></label><label>${T('Details','Détails')}<textarea id="r5" rows="3"></textarea></label></div><h4>${T('Message preview','Aperçu du message')}</h4><div id="pv" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#0f4a3c;border-radius:12px 12px 2px 12px;padding:12px"></div><p id="warn" role="alert"></p><a class="btn" id="go" target="_blank" rel="noopener">${T('Send on WhatsApp','Envoyer sur WhatsApp')}</a>`;
+const msg=()=>['*'+M[0].toUpperCase()+' | CHRIS STUDIO*','','*Type:* '+$('r1').value,'*'+T('Need','Besoin')+':* '+$('r2').value,'*'+T('Name','Nom')+':* '+$('r3').value.trim(),'*'+T('Deadline','Date limite')+':* '+($('r4').value.split('-').reverse().join('/')||T('Not specified','Non précisée')),'','*'+T('Details','Détails')+'*',$('r5').value.trim()].join('\n');
+const up=()=>{const m=msg();$('pv').textContent=m.replace(/\*/g,'');$('go').href='https://wa.me/237688104091?text='+encodeURIComponent(m);$('warn').textContent=''};
+['r1','r2','r3','r4','r5'].forEach(i=>$(i).oninput=up);up();
+$('go').onclick=e=>{if(!$('r3').value.trim()){e.preventDefault();$('warn').textContent=T('Add your name first.','Ajoutez d’abord votre nom.');$('r3').focus()}};
+$('dlg').open||$('dlg').showModal();$('dlg').scrollTop=0}
+// each entry: overview ~ help with ~ what to send ~ what you receive ~ example topics
+const X=[[
+'We guide you from an idea to a working application you can explain to a jury.~Requirements analysis;UML diagrams;Database design;Web or mobile development;Debugging and testing;Technical documentation~Your topic, school guidelines, level, deadline and any existing code~A clear plan, explanations of each module, review of your code and defence practice~School management system;Appointment booking app;Stock tracking platform',
+'Support for understanding computing concepts and applying them in practical work.~Algorithms and data structures;Programming exercises;Operating systems;Networks and security basics;Practical assignments~The exercise or course outline, the language required and what you have tried~Step-by-step explanations, worked examples of similar problems and feedback on your solution~Sorting algorithm comparison;Small office network;Password security study',
+'Help reading financial information and explaining what it means.~Financial statements;Ratio analysis;Accounting exercises;Credit and risk case studies;Internship documentation~The case study, the figures, course notes and your lecturer’s instructions~The method explained, checks on your calculations and help interpreting results~SME performance analysis;Loan appraisal process;Cash management study',
+'Structure and method for research on organisations and markets.~Problem statement and objectives;Questionnaire design;Data presentation;SWOT analysis;Management reports~Your theme, host organisation, data collected and school format~A structured outline, feedback on each chapter and presentation advice~Customer satisfaction study;Marketing strategy for a small business;Staff motivation study',
+'If your field is not listed, send us the brief and we will say whether we can help.~Research method;Report formatting;Data presentation;Slide preparation~Your department, the assignment brief and the deadline~An honest answer on what we can do, then an agreed plan~Field study report;Practical project write-up'],[
+'Nous vous guidons de l’idée à une application que vous pouvez expliquer au jury.~Analyse des besoins;Diagrammes UML;Base de données;Développement web ou mobile;Tests et débogage;Documentation~Votre thème, les consignes, le niveau, la date limite et le code existant~Un plan clair, l’explication des modules, la relecture du code et un entraînement~Gestion scolaire;Prise de rendez-vous;Suivi des stocks',
+'Comprendre les notions d’informatique et les appliquer.~Algorithmes;Programmation;Systèmes d’exploitation;Réseaux et sécurité;Travaux pratiques~L’exercice, le langage demandé et vos essais~Des explications pas à pas, des exemples semblables et un retour sur votre solution~Comparaison d’algorithmes;Réseau de bureau;Étude des mots de passe',
+'Lire les informations financières et expliquer leur sens.~États financiers;Ratios;Comptabilité;Crédit et risques;Documentation de stage~Le cas, les chiffres, le cours et les consignes~La méthode expliquée, la vérification des calculs et l’interprétation~Performance d’une PME;Étude d’un crédit;Gestion de trésorerie',
+'Structure et méthode pour étudier les organisations et les marchés.~Problématique et objectifs;Questionnaire;Présentation des données;Analyse SWOT;Rapports~Le thème, la structure d’accueil, les données et le format~Un plan structuré, un retour par chapitre et des conseils de présentation~Satisfaction client;Stratégie marketing;Motivation du personnel',
+'Votre filière n’est pas listée ? Envoyez le sujet et nous dirons si nous pouvons aider.~Méthode de recherche;Mise en forme;Données;Diapositives~Le département, le sujet et la date limite~Une réponse honnête, puis un plan convenu~Rapport d’étude de terrain;Rédaction d’un projet pratique']];
+function info(){const i=[...$('tabs').children].findIndex(b=>b.getAttribute('aria-pressed')=='true'),[o,a,s,r,x]=X[L][i].split('~'),ul=v=>'<ul>'+v.split(';').map(n=>`<li style="padding:0;position:static">${n}</li>`).join('')+'</ul>';
+$('body').innerHTML=`<h3>${$('dt').textContent}</h3><p>${o}</p><h4>${T('What we help with','Notre aide')}</h4>`+ul(a)+h(T('What you send us','Ce que vous envoyez'),s)+h(T('What you receive','Ce que vous recevez'),r)+`<h4>${T('Example topics','Exemples de thèmes')}</h4>`+ul(x)+`<button class="btn" id="rq">${T('Ask for help with this','Demander de l’aide')}</button>`;
+$('rq').onclick=()=>ask('q');$('dlg').showModal();$('dlg').scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s],#ask');if(b){e.preventDefault();b.id=='ask'?info():ask(b.dataset.s)}},true);
+// name ~ problem ~ objectives ~ features ~ technology ~ conclusion
+const V=['QrGuardian~Checking tickets by hand is slow and easy to cheat.~Verify tickets quickly;Reduce fraud;Use an ordinary smartphone~QR-based tickets;Phone camera scanning;Ticket verification~Supabase backend;Smartphone camera~QR verification makes entry checks simpler.','Kminpostel~Staff records need one organised place.~Centralise records;Simplify daily administration;Find information fast~Admin and staff management;Create, edit and delete records;Search, dashboard, dark mode~PHP;MySQL;XAMPP~One system keeps administration organised.','Student Management System~Paper records are slow to search and update.~Register students;Record results;Produce reports~Enrolment;Results;Reports~PHP;MySQL~An illustrative design for faster, consistent records.'];
+const pos=[[[55,5,60],[8,70,30,2],[8,30,9]],[[-15,40,50],[8,20,12,2],[8,7,7]],[[70,-20,45],[88,30,2,55],[8,7,7]],[[-10,-30,40],[8,88,84,2],[8,7,7]],[[62,45,55],[8,20,45,2],[8,7,7]],[[25,0,50],[35,78,30,2],[18,34,8]]];
+let dk=0,sn=0;
+V.length=0;const semi=s=>s.split(', ').join(';');
+list(A).slice(0,5).forEach(([t,s,d,p,m,k])=>V.push([t,p,d,semi(m),semi(k),'A practical answer to the problem.'].join('~')));
+list(B).forEach(([t,p,g,o,m,k,e])=>V.push([t,p,o,semi(m),semi(k),'Expected outcome: '+e+'.'].join('~')));
+const SN=['Midnight','Paper','Bold','Blueprint','Aurora','Fresh'];
+function slide(){$('stage').className='th'+dk%6;const d=V[dk].split('~'),[c,b,t]=pos[sn%5?1+(sn-1+dk)%4:sn],set=(id,o)=>Object.assign($(id).style,o);
+set('o1',{left:c[0]+'%',top:c[1]+'%',width:c[2]+'%'});set('o2',{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});set('st',{left:t[0]+'%',top:t[1]+'%',fontSize:t[2]+'cqw'});set('sb',{left:'8%',right:'8%',top:sn?'32%':'76%'});
+$('st').textContent=[d[0],'The problem','Objectives','Main features','Technology','Thank you'][sn];
+$('sb').innerHTML='<div>'+(sn==0?'Sample defence presentation by Chris Studio':sn==5?d[5]+'<br>Questions?':d[sn].split(';').map(x=>'<span>'+x+'</span>').join(''))+'</div>';$('pn').textContent=(sn+1)+' / 6'}
+const move=n=>{sn=Math.max(0,Math.min(5,sn+n));slide()};
+function decks(){$('sh').textContent=T('Defence presentations','Présentations de soutenance');$('sp').textContent=T('We also prepare PowerPoint presentations for student defences. Try a sample below.','Nous préparons aussi des présentations PowerPoint pour les soutenances. Essayez un exemple.');$('sr').textContent=T('Request a presentation','Demander une présentation');$('decks').innerHTML='';V.forEach((v,i)=>{const e=document.createElement('article');e.className='card glass';e.innerHTML=`<div class="thumb th${i%6}"><b>${v.split('~')[0]}</b></div><small>${SN[i%6]} · ${T('6 slides','6 diapositives')}</small><button class="btn">${T('Present','Présenter')}</button>`;e.querySelector('button').onclick=()=>{dk=i;sn=0;$('ppt').showModal();slide()};$('decks').append(e)})}
+$('pp').onclick=()=>move(-1);$('pf').onclick=$('stage').onclick=()=>move(1);$('px').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();$('ppt').close()};
+$('fs').onclick=()=>{const p=$('ppt').requestFullscreen&&$('ppt').requestFullscreen();p&&p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})};
+$('ppt').onkeydown=e=>{if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)};
+$('lang').addEventListener('click',decks);decks();
+</script>
+</body>
+</html>
