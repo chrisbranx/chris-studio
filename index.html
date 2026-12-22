@@ -83,6 +83,8 @@ footer{padding-bottom:90px}
 .th2 #sb span{font-size:4cqw;font-weight:600}.th3 #sb span{border-left:.6cqw solid #ffb35c;padding-left:2cqw;margin-bottom:1cqw}.th5 #sb span{display:inline-block;background:#073b2e;color:#fff;border-radius:9cqw;padding:.8cqw 2.5cqw;margin:0 1cqw 1cqw 0}
 #sb div>br~*{display:inline}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-21GNR68VL2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-21GNR68VL2');</script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -292,6 +294,18 @@ $('pp').onclick=()=>move(-1);$('pf').onclick=$('stage').onclick=()=>move(1);$('p
 $('fs').onclick=()=>{const p=$('ppt').requestFullscreen&&$('ppt').requestFullscreen();p&&p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})};
 $('ppt').onkeydown=e=>{if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)};
 $('lang').addEventListener('click',decks);decks();
+</script>
+<script>
+const SHEET=''; // paste the Google Apps Script web app URL here
+function record(source,name,service){gtag('event','generate_lead',{source});if(SHEET)fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({source,name,service})}).catch(()=>{})}
+$('f').addEventListener('submit',()=>record('contact form',$('n').value,$('s').value));
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a||e.defaultPrevented&&a.id=='go')return;
+if(a.id=='go')record('request pop-up',$('r3').value,$('r1').value);
+else if((a.getAttribute('href')||'').includes('wa.me'))gtag('event','whatsapp_click',{button:a.id||'link'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s],#ask,.seeppt');if(b)gtag('event','interest_click',{button:b.textContent})},true);
+const note=document.createElement('p');note.style.fontSize='.8rem';$('f').append(note);
+const privacy=()=>note.textContent=T('We use Google Analytics to count visits and button taps.','Nous utilisons Google Analytics pour compter les visites et les clics.')+(SHEET?T(' Your name and requested service are saved so we can follow up.',' Votre nom et le service demandé sont enregistrés pour le suivi.'):'');
+$('lang').addEventListener('click',privacy);privacy();
 </script>
 </body>
 </html>
